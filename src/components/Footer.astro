@@ -6,7 +6,9 @@ const year = new Date().getFullYear();
 
 <footer class="footer">
   <div class="container inner">
-    <span class="copy">© {year} MarkDo · Markéta&nbsp;Jedličková &amp; Dodo&nbsp;Dobrik</span>
+    <p class="copy">
+      © {year} {site.name} · Provozuje {site.operator.name}, IČO&nbsp;{site.operator.ico}, {`${site.operator.address}, ${site.operator.registry}.`}
+    </p>
     <div class="links">
       <a href={site.privacyUrl}>Osobní údaje</a>
       <a href={site.emailHref}>{site.email}</a>
@@ -29,6 +31,11 @@ const year = new Date().getFullYear();
     gap: 16px;
     font-size: 16px;
     color: var(--text-subtle);
+  }
+
+  .copy {
+    margin: 0;
+    max-width: 60ch;
   }
 
   .links {

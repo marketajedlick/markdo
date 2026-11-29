@@ -6,6 +6,8 @@ import { site } from '../config';
 import { formConfig, FORM_PROVIDER_NAMES } from '../lib/lead-form';
 
 const formService = formConfig.provider ? FORM_PROVIDER_NAMES[formConfig.provider] : 'služba pro odesílání formuláře';
+// Web3Forms is run from India (no EU adequacy decision), hence the separate transfer sentence below.
+const formServiceInIndia = formConfig.provider === 'web3forms';
 
 const home = import.meta.env.BASE_URL;
 ---
@@ -16,11 +18,11 @@ const home = import.meta.env.BASE_URL;
     <article class="container stack legal">
       <p class="eyebrow">Osobní údaje</p>
       <h1 class="h2">Zpracování osobních údajů</h1>
-      <p class="muted">Platné od 26. 10. 2026</p>
+      <p class="muted">Platné od 29. 11. 2026</p>
 
       <h2 class="h3">Kdo údaje zpracovává</h2>
       <p>
-        Správcem je Markéta Jedličková, IČO 74980700, se sídlem U Pergamenky 1640/11b, 170 00 Praha 7. Ve věcech osobních údajů nás
+        Správcem je {site.operator.name}, IČO {site.operator.ico}, se sídlem {site.operator.address}, {site.operator.registry}. Ve věcech osobních údajů nás
         kontaktujte na <a href={site.emailHref}>{site.email}</a>.
       </p>
 
@@ -46,9 +48,18 @@ const home = import.meta.env.BASE_URL;
       <h2 class="h3">Kdo k nim má přístup</h2>
       <p>
         Údaje vidíme jen my dva. Technicky nám pomáhají zpracovatelé:
-        GitHub (hosting webu), {formService} (odesílání formuláře) a Váš-hosting (e-mailová schránka). Někteří z nich mohou údaje zpracovávat i mimo EU (např. v USA nebo Indii),
-        a to na základě rozhodnutí Evropské komise o odpovídající ochraně (např. EU–US Data Privacy Framework)
-        nebo standardních smluvních doložek.
+      </p>
+      <ul>
+        <li>GitHub, Inc. (USA): hosting webu,</li>
+        <li>{formService}{formServiceInIndia && ' (Indie)'}: odesílání formuláře,</li>
+        <li>Váš-hosting (Česko): e-mailová schránka,</li>
+        <li>Umami Software, Inc. (USA): měření návštěvnosti (viz níže).</li>
+      </ul>
+      <p>
+        Do USA se údaje předávají na základě rozhodnutí Evropské komise o odpovídající ochraně (EU–US Data Privacy
+        Framework), případně standardních smluvních doložek.
+        {formServiceInIndia &&
+          ' Pro Indii takové rozhodnutí neexistuje, předání proto probíhá na základě standardních smluvních doložek schválených Evropskou komisí.'}
       </p>
 
       <h2 class="h3">Návštěva webu</h2>
@@ -89,6 +100,11 @@ const home = import.meta.env.BASE_URL;
 
   .legal h2 {
     margin-top: 24px;
+  }
+
+  .legal ul {
+    padding-left: 1.25em;
+    list-style: disc;
   }
 
   .legal a {

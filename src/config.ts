@@ -5,6 +5,13 @@ export const site = {
   description:
     'Zavedeme AI do firmy tak, aby opravdu šetřila čas: školení, plán a automatizace na míru. Účetní filmové produkce tak ušetřila 60 hodin ročně.',
   ogImage: 'og.png',
+  // Who legally runs MarkDo (§ 435 občanského zákoníku: jméno, sídlo, IČO, zápis v evidenci). Contracts are with her.
+  operator: {
+    name: 'Markéta Jedličková',
+    ico: '74980700',
+    address: 'U Pergamenky 1640/11b, 170 00 Praha 7',
+    registry: 'zapsaná v živnostenském rejstříku',
+  },
   email: 'info@markdo.cz',
   emailHref: 'mailto:info@markdo.cz',
   linkedin: [
